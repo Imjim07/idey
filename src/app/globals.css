@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+/* Dark mode is out of scope (DESIGN.md §10). Nothing sets .dark, so the
+   components' dark: styles never apply, even on phones set to dark mode. */
+@custom-variant dark (&:is(.dark *));
+
+/* Tokens from DESIGN.md §9. Tailwind's own palette is cleared so only these exist. */
+@theme {
+  --color-*: initial;
+  --color-carbon: #181925;
+  --color-graphite: #666666;
+  --color-slate: #737373;
+  --color-ash: #999999;
+  --color-fog: #e8e8e8;
+  --color-mist: #f5f5f5;
+  --color-linen: #fafafa;
+  --color-paper: #ffffff;
+  /* Only for the components' colour-mix tints. Carbon, because pure black is not used. */
+  --color-black: #181925;
+  --color-white: #ffffff;
+
+  --color-violet: #5b4fe6;
+  --color-violet-hover: #4f46e5;
+  --color-lavender: #918df6;
+  --color-violet-wash: #efeefe;
+
+  --color-success: #1a7f37;
+  /* DESIGN.md has #def6e4, which gives success text 4.45:1. This gives 4.57:1. */
+  --color-success-wash: #e4f8e9;
+  --color-warning: #b45309;
+  --color-warning-wash: #fff4e0;
+  --color-danger: #c62828;
+  --color-danger-wash: #fde8e8;
+
+  --color-mod-schools: #1d5fd6;
+  --color-mod-estates: #d6409f;
+  --color-mod-estates-text: #a3287a;
+  --color-mod-facilities: #b45309;
+
+  --font-sans: var(--font-open-runde), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --text-*: initial;
+  --text-display: clamp(36px, 6vw, 56px);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 600;
+  --text-heading-lg: clamp(30px, 4.5vw, 44px);
+  --text-heading-lg--line-height: 1.05;
+  --text-heading-lg--letter-spacing: -0.02em;
+  --text-heading-lg--font-weight: 600;
+  --text-heading: clamp(26px, 3.5vw, 32px);
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.017em;
+  --text-heading--font-weight: 600;
+  --text-heading-sm: 22px;
+  --text-heading-sm--line-height: 1.2;
+  --text-heading-sm--letter-spacing: -0.013em;
+  --text-heading-sm--font-weight: 600;
+  --text-subheading: 18px;
+  --text-subheading--line-height: 1.4;
+  --text-subheading--letter-spacing: -0.018em;
+  --text-body: 16px;
+  --text-body--line-height: 1.55;
+  --text-body--letter-spacing: -0.02em;
+  --text-label: 15px;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: -0.015em;
+  --text-label--font-weight: 600;
+  --text-caption: 13px;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: -0.01em;
+  /* Sizes the coss ui components use. 13px is the smallest text allowed (DESIGN.md §3). */
+  --text-xs: 13px;
+  --text-xs--line-height: 1.4;
+  --text-sm: 14px;
+  --text-sm--line-height: 1.45;
+  --text-base: 16px;
+  --text-base--line-height: 1.55;
+
+  --radius-*: initial;
+  --radius-pill: 9999px;
+  --radius-card: 16px;
+  --radius-table: 20px;
+  --radius-input: 10px;
+  --radius-image: 12px;
+  /* Steps the coss ui components use, built from --radius (16px). */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --shadow-*: initial;
+  --shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.06);
+  --shadow-1: 0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  --shadow-2: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.02);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-body text-carbon antialiased;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--color-violet-wash);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@utility hero-band {
+  background: #efeefe;
+  background: linear-gradient(to right in oklab, #c9dcff 0%, #efeefe 55%, #918df6 100%);
+}
+
+@utility button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-1);
+  white-space: nowrap;
+  transition: background-color 120ms ease;
+  @apply text-label;
+}
+
+@utility button-primary {
+  @apply button bg-violet text-paper hover:bg-violet-hover disabled:bg-mist disabled:text-ash;
+}
+
+@utility button-secondary {
+  @apply button border border-fog bg-paper text-carbon hover:bg-mist;
+}
+
+/* shadcn and coss ui theme variables, mapped to Idey tokens (DESIGN.md §10). */
+:root {
+  --background: #ffffff;
+  --foreground: #181925;
+  --card: #ffffff;
+  --card-foreground: #181925;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f5f5f5;
+  --accent-foreground: #181925;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #181925;
+  --border: #e8e8e8;
+  --input: #e8e8e8;
+  --primary: #5b4fe6;
+  --primary-foreground: #ffffff;
+  --ring: #5b4fe6;
+  --radius: 1rem;
+
+  --success: #1a7f37;
+  --success-foreground: #1a7f37;
+  --warning: #b45309;
+  --warning-foreground: #b45309;
+  --destructive: #c62828;
+  --destructive-foreground: #c62828;
+  --info: #1d5fd6;
+  --info-foreground: #1d5fd6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+}
+
+@layer base {
+  /* Tailwind's default border colour is the text colour. Components expect Fog. */
+  *, ::before, ::after {
+    border-color: var(--border);
+  }
+}
